@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arizona Epoxy Flooring | Premium Floor Coatings in Phoenix</title>
+<meta name="description" content="Flake, metallic, quartz and solid-color floor coatings for garages, patios and commercial spaces across the Phoenix metro. Book a free design consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0E1620;--panel:#162230;--rule:#2A3644;--paper:#F7F6F3;--white:#FFFFFF;--line:#DEDCD6;--edge:#A9A69E;--field:#7C7A74;--muted:#4B5560;--soft:#B9C0C8;--brass:#C9A45C;--brass-d:#7A5A1E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+h1,h2,h3{font-family:Manrope,sans-serif;font-weight:700;margin:0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.dark{background:var(--ink);color:var(--paper)}
+.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec{padding:96px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-d)}
+.dark .eyebrow{color:var(--brass)}
+.lead{font-size:18px;color:var(--muted)}
+.dark .lead{color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:4px;border:1px solid transparent;cursor:pointer;text-align:center}
+.btn-brass{background:var(--brass);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-ghost{border-color:#5B6876;color:var(--paper)}
+.btn:hover{filter:brightness(1.08)}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand b{display:block;font-family:Manrope,sans-serif;font-size:16px;letter-spacing:.16em;text-transform:uppercase}
+.brand small{font-size:12px;letter-spacing:.08em;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;padding:12px 0}
+nav a.btn{padding:13px 22px;font-size:15px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.025em}
+.hero .copy{flex:1 1 460px;min-width:0;gap:26px}
+.card-dark{flex:1 1 380px;min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:30px;gap:20px}
+.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 80px;min-height:48px;border:1px solid #5B6876;background:transparent;color:var(--paper);font-weight:600;font-size:15px;border-radius:4px;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.price{font-family:Manrope,sans-serif;font-weight:700;font-size:38px;line-height:1.1;letter-spacing:-.02em}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;padding-top:22px;padding-bottom:22px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.card{flex:1 1 250px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d)}
+.card p{color:var(--muted)}
+.card .from{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+.tab{min-height:48px;padding:0 22px;border:1px solid var(--edge);background:var(--white);color:var(--ink);font-weight:600;font-size:15px;border-radius:4px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.studio{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.swatches{flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.sw{padding:6px;border:2px solid transparent;box-shadow:0 0 0 1px var(--line);background:var(--white);border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:13px;font-weight:500;color:var(--ink)}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:none;font-weight:600}
+.sw i{display:block;height:76px;border-radius:3px}
+.sw span{padding:0 4px 4px}
+.preview{flex:1 1 320px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:20px;gap:16px}
+.preview .big{height:220px;border-radius:4px}
+.preview .name{font-family:Manrope,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em}
+.ph{flex:1 1 320px;min-height:280px;background:#E7E5E0;border:1px dashed var(--field);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-weight:600;color:#3A4048}
+.step{flex:1 1 230px;min-width:0;border-top:1px solid var(--brass);padding-top:20px;gap:12px}
+.step .n{font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--brass)}
+.step p{color:var(--soft)}
+.split{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.split>.a{flex:1 1 360px;min-width:0}
+.split>.b{flex:1 1 480px;min-width:0}
+.item{padding-bottom:24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.item:last-child{border-bottom:none;padding-bottom:0}
+.item p{color:var(--muted)}
+.pick{border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.bookbox{background:var(--paper);color:var(--ink);border-radius:6px;padding:30px}
+.grid-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.grid-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.slot{min-height:48px;border:1px solid var(--edge);background:var(--white);color:var(--ink);border-radius:4px;cursor:pointer;font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.slot.day{min-height:64px}
+.slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.field{flex:1 1 180px;display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field input{min-height:48px;padding:0 14px;border:1px solid var(--field);border-radius:4px;font-size:16px;background:var(--white)}
+.small{font-size:13px;color:var(--muted)}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--edge);background:var(--white);color:var(--ink);font-size:14px;font-weight:500;border-radius:999px;cursor:pointer}
+.chat{background:var(--white);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column}
+.chat-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--brass);display:flex;align-items:center;justify-content:center;font:700 14px Manrope,sans-serif}
+.log{padding:20px;display:flex;flex-direction:column;gap:12px;height:340px;overflow-y:auto}
+.msg{max-width:85%;padding:12px 16px;font-size:15px;line-height:1.55}
+.msg.bot{align-self:flex-start;background:#F1EFEA;border-radius:4px 14px 14px 14px}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:14px 4px 14px 14px}
+.chat-in{padding:14px;border-top:1px solid var(--line);display:flex;gap:10px}
+.chat-in input{flex:1 1 auto;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--field);border-radius:4px;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cities{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px;font-size:15px;font-weight:500}
+.cities li{border:1px solid var(--edge);border-radius:4px;padding:10px 18px}
+footer{background:#0A1018;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:36px;padding-bottom:36px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top dark">
+<div class="wrap">
+<a class="brand" href="#top">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" fill="none"><rect x="1" y="1" width="36" height="36" rx="2" stroke="#C9A45C" stroke-width="1.5"/><path d="M10 26 L19 10 L28 26" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 21 H24.5" stroke="#C9A45C" stroke-width="2" stroke-linecap="round"/></svg>
+<span><b>Arizona Epoxy Flooring</b><small>Premium floor coatings · Phoenix</small></span>
+</a>
+<nav aria-label="Main">
+<a href="#services">Floors</a>
+<a href="#colors">Colors</a>
+<a href="#process">Process</a>
+<a href="#ask">Ask a question</a>
+<a class="btn btn-brass" href="#book">Book a consultation</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero dark">
+<div class="wrap">
+<div class="copy stack">
+<div class="eyebrow">Designer floor coatings, installed by appointment</div>
+<h1>Showroom-grade floors for the Arizona home.</h1>
+<p class="lead" style="font-size:19px;max-width:540px">Choose from dozens of flake, metallic, quartz and solid finishes. We grind, coat and seal with a UV-stable topcoat that holds its color in desert sun.</p>
+<div class="row" style="gap:14px">
+<a class="btn btn-brass" href="#book">Book a free consultation</a>
+<a class="btn btn-ghost" href="#colors">Explore colors</a>
+</div>
+<p style="font-size:14px;color:var(--soft)">Physical samples come to your home. No pressure, written quote on the spot.</p>
+</div>
+<div class="card-dark stack">
+<h2 style="font-size:22px;letter-spacing:-.01em">Estimate your floor</h2>
+<div class="stack" style="gap:10px"><div class="label">Garage size</div><div class="opts" id="est-sizes"></div></div>
+<div class="stack" style="gap:10px"><div class="label">Finish</div><div class="opts" id="est-finishes"></div></div>
+<div style="border-top:1px solid var(--rule);padding-top:18px" aria-live="polite">
+<div style="font-size:14px;color:var(--soft)">Typical investment for about <span id="est-sqft"></span> sq ft</div>
+<div class="price" id="est-price"></div>
+<div style="font-size:13px;color:var(--soft)">Estimate only. Your written quote follows an on-site measure.</div>
+</div>
+<a class="btn btn-light" style="font-size:16px;padding:15px 20px" href="#book">Book my on-site quote</a>
+</div>
+</div>
+</section>
+
+<section class="trust band" style="border-top:none">
+<div class="wrap">
+<div>Licensed · ROC #[YOUR LICENSE NUMBER]</div>
+<div>Fully insured</div>
+<div>Industrial-grade materials: [YOUR PRODUCT LINE]</div>
+<div>Written warranty: [YOUR TERMS]</div>
+</div>
+</section>
+
+<section id="services" class="sec" style="padding-bottom:48px">
+<div class="wrap stack" style="gap:40px">
+<div class="stack" style="max-width:660px;gap:14px">
+<div class="eyebrow">Our floor systems</div>
+<h2>Four systems. One standard of finish.</h2>
+<p class="lead">Every floor starts with diamond grinding, never acid etching. That preparation is what lets a coating bond for years.</p>
+</div>
+<div class="row">
+<div class="card"><div class="tag">Most requested</div><h3>Signature Flake</h3><p>Full vinyl-flake broadcast under a clear polyaspartic topcoat. Hides dust, grips when wet, wipes clean.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
+<div class="card"><div class="tag">Statement floors</div><h3>Designer Metallic</h3><p>Hand-worked metallic pigments create a one-of-a-kind, glass-like floor for showrooms, studios and living spaces.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
+<div class="card"><div class="tag">Outdoor and wet areas</div><h3>Quartz</h3><p>Fine colored quartz locked into the coating for extra grip on patios, pool decks and entries.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
+<div class="card"><div class="tag">Clean and classic</div><h3>Solid Color</h3><p>A seamless single-color floor for workshops, storage and commercial spaces.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
+</div>
+</div>
+</section>
+
+<section id="colors" class="sec" style="padding-top:48px">
+<div class="wrap stack" style="gap:32px">
+<div class="stack" style="max-width:660px;gap:14px">
+<div class="eyebrow">Color studio</div>
+<h2>Design your floor</h2>
+<p class="lead">Pick a system, then a color. Your choice carries into your booking so we bring the right samples.</p>
+</div>
+<div class="row" style="gap:10px" id="sys-tabs"></div>
+<div class="studio">
+<div class="swatches" id="swatches"></div>
+<div class="preview stack" aria-live="polite">
+<div class="big" id="pv-big" role="img" aria-label="Preview of the selected finish"></div>
+<div><div class="eyebrow" style="font-size:12px;letter-spacing:.14em" id="pv-sys"></div><div class="name" id="pv-name"></div></div>
+<p style="font-size:15px;color:var(--muted)" id="pv-blurb"></p>
+<a class="btn btn-ink" style="font-size:16px;padding:15px 20px" href="#book">Book with this finish</a>
+<p class="small"><span id="pv-count"></span> options in this system. Screen colors are approximate; we bring physical samples to your consultation. Custom blends on request.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sec" style="padding:88px 0">
+<div class="wrap stack" style="gap:28px">
+<h2>Recent work</h2>
+<div class="row">
+<div class="ph" role="img" aria-label="Placeholder for a before and after photo">[PHOTO: before and after, 2-car garage]</div>
+<div class="ph" role="img" aria-label="Placeholder for a finish close-up photo">[PHOTO: metallic or flake close-up]</div>
+<div class="ph" role="img" aria-label="Placeholder for a finished floor photo">[PHOTO: finished floor with car parked]</div>
+</div>
+<p style="font-size:15px;color:var(--muted)">[Add 3 Google reviews here once you have them, with the customer's first name and neighborhood.]</p>
+</div>
+</section>
+
+<section id="process" class="dark sec">
+<div class="wrap stack" style="gap:44px">
+<h2>The process</h2>
+<div class="row" style="gap:32px">
+<div class="step stack"><div class="n">01</div><h3>Design consultation</h3><p>We measure, test the concrete for moisture, lay sample boards on your floor and give you a written price.</p></div>
+<div class="step stack"><div class="n">02</div><h3>Grind and repair</h3><p>Diamond grinding with dust-collecting vacuums opens the slab. Cracks and pits are filled and leveled.</p></div>
+<div class="step stack"><div class="n">03</div><h3>Coat and finish</h3><p>Base coat, your chosen finish, then a clear UV-stable topcoat for depth and protection.</p></div>
+<div class="step stack"><div class="n">04</div><h3>Walkthrough</h3><p>We inspect the floor with you. Walk on it in [X] hours, park on it in [X] hours. [Confirm cure times with your supplier.]</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div class="a stack">
+<div class="eyebrow">Why it costs more to do it right</div>
+<h2>What separates a floor that lasts from one that peels</h2>
+</div>
+<div class="b stack" style="gap:24px">
+<div class="item"><h3 style="font-size:20px">Surface preparation</h3><p>Retail kits rely on acid etching. We grind the slab so the coating bonds into the concrete, which is what prevents hot-tire peeling.</p></div>
+<div class="item"><h3 style="font-size:20px">UV stability</h3><p>Plain epoxy can yellow where sun reaches it. A polyaspartic topcoat keeps color true at the garage door line.</p></div>
+<div class="item"><h3 style="font-size:20px">Moisture testing</h3><p>We test before we coat. If moisture is a risk, you hear about it and get the right primer quoted up front.</p></div>
+</div>
+</div>
+</section>
+
+<section id="book" class="dark sec">
+<div class="wrap split">
+<div class="a stack" style="gap:18px">
+<div class="eyebrow">Book online</div>
+<h2 style="font-size:clamp(32px,4.5vw,50px);line-height:1.06">Schedule your free design consultation</h2>
+<p class="lead">About 30 minutes at your home. We measure, show samples and leave you with a written quote.</p>
+<div class="pick">
+<div class="label" style="font-size:12px;letter-spacing:.14em">Your selected finish</div>
+<div style="font-size:18px;font-weight:600" id="bk-finish"></div>
+<a href="#colors" style="color:var(--brass);font-size:14px;padding:6px 0">Change finish</a>
+</div>
+<p style="color:var(--soft)">Prefer to talk? Call or text <a href="tel:+10000000000" style="color:var(--brass)">[YOUR PHONE]</a></p>
+</div>
+<div class="b bookbox">
+<!-- DEMO BOOKING: this form does not send anywhere yet. Replace with a scheduler embed (e.g. Calendly or Google Calendar appointment schedules) before launch. -->
+<form id="bk-form" class="stack" style="gap:22px">
+<div class="stack" style="gap:10px"><div style="font-size:14px;font-weight:600">1. Choose a day</div><div class="grid-days" id="bk-days"></div></div>
+<div class="stack" style="gap:10px"><div style="font-size:14px;font-weight:600">2. Choose a time</div><div class="grid-times" id="bk-times"></div></div>
+<div class="stack" style="gap:12px">
+<div style="font-size:14px;font-weight:600">3. Your details</div>
+<div class="row" style="gap:12px">
+<div class="field"><label for="b-name">Name</label><input id="b-name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="b-phone">Mobile phone</label><input id="b-phone" type="tel" autocomplete="tel" required></div>
+</div>
+<div class="field"><label for="b-addr">Property address</label><input id="b-addr" type="text" autocomplete="street-address"></div>
+</div>
+<button class="btn btn-brass" type="submit" id="bk-submit"></button>
+<p class="small">Free, no obligation. We text to confirm and only use your number about your floor.</p>
+</form>
+<div id="bk-done" class="stack" role="status" hidden style="padding:24px 0">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#7A5A1E" stroke-width="2"/><path d="M15 24.5 L21.5 31 L33.5 18" stroke="#7A5A1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="font-family:Manrope,sans-serif;font-weight:700;font-size:28px">You're on the calendar.</div>
+<div style="font-size:18px"><span id="bk-done-slot"></span><br><span id="bk-done-finish"></span></div>
+<p style="color:var(--muted)">We'll text shortly to confirm and bring samples of your selected finish.</p>
+<button type="button" class="btn" id="bk-again" style="align-self:flex-start;border-color:var(--ink);background:transparent;color:var(--ink);font-size:15px;padding:12px 20px">Pick a different time</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ask" class="sec">
+<div class="wrap split">
+<div class="a stack">
+<div class="eyebrow">AI floor assistant</div>
+<h2>Questions? Ask any time.</h2>
+<p class="lead">Our assistant answers common questions about finishes, timing and care, day or night. For anything about your specific floor, it will point you to a consultation.</p>
+<div class="row" style="gap:8px" id="chips"></div>
+</div>
+<!-- DEMO ASSISTANT: answers below are scripted in this file. Connect a real chat service before launch. -->
+<div class="b chat">
+<div class="chat-head"><div class="avatar" aria-hidden="true">AE</div><div><div style="font-weight:600;font-size:15px">Floor assistant</div><div class="small">AI assistant · answers are general guidance</div></div></div>
+<div class="log" id="log" aria-live="polite"></div>
+<form class="chat-in" id="ask-form">
+<label class="sr" for="ask-input">Type your question</label>
+<input id="ask-input" type="text" placeholder="Type your question" autocomplete="off">
+<button class="btn btn-ink" type="submit" style="font-size:15px;padding:0 22px">Send</button>
+</form>
+</div>
+</div>
+</section>
+
+<section id="areas" class="band" style="padding:72px 0">
+<div class="wrap stack" style="gap:24px">
+<h2 style="font-size:clamp(28px,3.6vw,40px)">Serving the whole Valley</h2>
+<ul class="cities"><li>Phoenix</li><li>Scottsdale</li><li>Paradise Valley</li><li>Mesa</li><li>Gilbert</li><li>Chandler</li><li>Tempe</li><li>Glendale</li><li>Peoria</li><li>Surprise</li><li>Goodyear</li><li>Queen Creek</li><li>Cave Creek</li></ul>
+</div>
+</section>
+
+<section id="faq" class="sec">
+<div class="wrap stack" style="max-width:820px;gap:28px">
+<h2>Common questions</h2>
+<div class="item"><h3 style="font-size:20px">What does a floor cost?</h3><p>It depends on size, system and the condition of the concrete. Use the estimator at the top for a range; your consultation ends with an exact written price.</p></div>
+<div class="item"><h3 style="font-size:20px">How long does it take?</h3><p>Most two-car garages are finished in one day. Metallic floors and damaged slabs can take two or more.</p></div>
+<div class="item"><h3 style="font-size:20px">Can I get a color that is not shown?</h3><p>Yes. The color studio shows our core range; custom flake blends and metallic combinations are available on request.</p></div>
+<div class="item"><h3 style="font-size:20px">Do I need to empty the garage?</h3><p>Yes, the floor needs to be clear. [State whether you offer a move-out service and its price.]</p></div>
+<div class="item"><h3 style="font-size:20px">What is the warranty?</h3><p>[YOUR WARRANTY TERMS: length, what is covered, what is not.]</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div>© 2026 Arizona Epoxy Flooring · [LEGAL ENTITY NAME]</div>
+<div>ROC #[YOUR LICENSE NUMBER] · Licensed and insured</div>
+<div>[YOUR PHONE] · [YOUR EMAIL]</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function flake(base, a, b, c) {
+    return 'radial-gradient(circle at 25% 25%, ' + a + ' 0 24%, transparent 25%) 0 0/11px 11px, ' +
+      'radial-gradient(circle at 70% 60%, ' + b + ' 0 20%, transparent 21%) 3px 5px/13px 13px, ' +
+      'radial-gradient(circle at 40% 80%, ' + c + ' 0 20%, transparent 21%) 6px 2px/17px 17px, ' + base;
+  }
+  function quartz(base, a, b) {
+    return 'radial-gradient(circle at 30% 30%, ' + a + ' 0 22%, transparent 23%) 0 0/5px 5px, ' +
+      'radial-gradient(circle at 70% 70%, ' + b + ' 0 20%, transparent 21%) 2px 3px/7px 7px, ' + base;
+  }
+  function metal(a, b, c) {
+    return 'linear-gradient(125deg, ' + a + ' 0%, ' + b + ' 28%, ' + a + ' 46%, ' + c + ' 68%, ' + b + ' 86%, ' + a + ' 100%)';
+  }
+  function buttons(host, items, cls, isOn, onPick, html) {
+    host.textContent = '';
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.setAttribute('aria-pressed', isOn(it, i) ? 'true' : 'false');
+      html(b, it);
+      b.addEventListener('click', function () { onPick(it, i); });
+      host.appendChild(b);
+    });
+  }
+
+  /* ---------- Estimator (edit prices per sq ft here) ---------- */
+  var SIZES = [{ id: 'one', label: '1-car', sqft: 250 }, { id: 'two', label: '2-car', sqft: 400 }, { id: 'three', label: '3-car', sqft: 600 }];
+  var FINISHES = [{ id: 'solid', label: 'Solid', lo: 4, hi: 5 }, { id: 'flake', label: 'Flake', lo: 6, hi: 8 }, { id: 'quartz', label: 'Quartz', lo: 7, hi: 10 }, { id: 'metallic', label: 'Metallic', lo: 9, hi: 12 }];
+  var est = { size: SIZES[1], finish: FINISHES[1] };
+  function drawEst() {
+    buttons($('est-sizes'), SIZES, 'opt', function (s) { return s === est.size; }, function (s) { est.size = s; drawEst(); }, function (b, s) { b.textContent = s.label; });
+    buttons($('est-finishes'), FINISHES, 'opt', function (f) { return f === est.finish; }, function (f) { est.finish = f; drawEst(); }, function (b, f) { b.textContent = f.label; });
+    $('est-sqft').textContent = est.size.sqft;
+    $('est-price').textContent = money(est.size.sqft * est.finish.lo) + ' – ' + money(est.size.sqft * est.finish.hi);
+  }
+
+  /* ---------- Color studio (replace with your supplier's chart) ---------- */
+  var SYSTEMS = [
+    { label: 'Signature Flake', blurb: 'Multi-tone vinyl flake over a tinted base, sealed with a clear UV-stable topcoat. Textured, forgiving and easy to clean.', colors: [
+      ['Graphite', flake('#5A5F66', '#1E2126', '#C9CDD2', '#8A9099')], ['Slate Storm', flake('#6C7682', '#2B323A', '#E3E6EA', '#9AA7B5')],
+      ['Gunmetal', flake('#474C52', '#1A1D21', '#A7AEB6', '#6E757D')], ['Midnight', flake('#2A2F38', '#0E1014', '#8B93A1', '#5A6270')],
+      ['Glacier', flake('#BFC7CE', '#7C8894', '#FFFFFF', '#DDE3E8')], ['Snowbowl', flake('#D9DCDF', '#9BA2A9', '#FFFFFF', '#BFC5CB')],
+      ['Pebble', flake('#A9A59C', '#6B675F', '#EEEBE4', '#C9C4B8')], ['Desert Tan', flake('#B79E7E', '#7A6247', '#EDE3D2', '#D2B994')],
+      ['Sonoran Sand', flake('#CDB899', '#9B8565', '#F4EDDF', '#B5A283')], ['Camelback', flake('#B58E6A', '#6E5139', '#EAD9C3', '#D1AC88')],
+      ['Canyon Clay', flake('#A0694A', '#5E3A27', '#E2C3A7', '#C48A66')], ['Red Rock', flake('#8C4B3A', '#3F2A25', '#D9B7A5', '#B36F5B')],
+      ['Copper State', flake('#9A6B45', '#4A3423', '#E6C9A8', '#C28B5A')], ['Espresso', flake('#5B463A', '#2B201A', '#CDB7A6', '#8C6F5E')],
+      ['Saguaro', flake('#5F6F58', '#2F3A2C', '#CFD8C6', '#8E9C84')], ['Monsoon Blue', flake('#4F6478', '#1F2A36', '#C5D2DE', '#7F97AE')]] },
+    { label: 'Designer Metallic', blurb: 'Metallic pigments are moved by hand through clear resin, so every floor has its own flow and depth. High gloss.', colors: [
+      ['Titanium', metal('#8E959D', '#D5DADF', '#5C636B')], ['Pewter', metal('#6F7479', '#B4B9BE', '#45494E')],
+      ['Charcoal Pearl', metal('#34383E', '#7B828B', '#1A1C20')], ['Obsidian', metal('#15171B', '#4A4F57', '#050608')],
+      ['Sapphire', metal('#1F4A7A', '#6FA3D6', '#0E2540')], ['Turquoise', metal('#1F7F86', '#7FD0D2', '#0E4448')],
+      ['Copper', metal('#9C5A30', '#E0A678', '#5A3018')], ['Bronze', metal('#6E4B2A', '#B98E5E', '#3A2613')],
+      ['Champagne', metal('#B9A27C', '#EFE2C8', '#8A7652')], ['Merlot', metal('#6A2030', '#B86A78', '#360E18')]] },
+    { label: 'Quartz', blurb: 'Fine colored quartz broadcast into the coating for a tight, grippy texture. A strong choice for patios and pool decks.', colors: [
+      ['Silver', quartz('#B8BDC2', '#7F868D', '#EEF0F2')], ['Ash', quartz('#8B8F94', '#55595E', '#C8CCD0')],
+      ['Onyx', quartz('#3B3E43', '#17191C', '#7A7F86')], ['Wheat', quartz('#D2C2A2', '#A08C68', '#F2EADB')],
+      ['Sand Dune', quartz('#BDA47E', '#8B7350', '#E6D8BF')], ['Ember', quartz('#A5644A', '#6B3A28', '#D9AE98')],
+      ['Sage', quartz('#8C9A84', '#59664F', '#C9D2C2')], ['Slate Blue', quartz('#6B7F93', '#3F5064', '#B7C4D1')]] },
+    { label: 'Solid Color', blurb: 'One seamless color with a satin or gloss topcoat. Clean, uniform and simple to maintain.', colors: [
+      ['White', '#F2F2EF'], ['Light Gray', '#C4C8CC'], ['Medium Gray', '#8D9298'], ['Charcoal', '#474B51'], ['Black', '#1B1D20'],
+      ['Sandstone', '#CDBA9A'], ['Tan', '#B39A78'], ['Mocha', '#6E5746'], ['Terra Cotta', '#A9603F'], ['Safety Blue', '#1F5FA8'],
+      ['Racing Red', '#A8232A'], ['Forest Green', '#2F5D45']] }
+  ];
+  var studio = { sys: SYSTEMS[0], idx: 0 };
+  function pickedLabel() { return studio.sys.label + ' · ' + studio.sys.colors[studio.idx][0]; }
+  function drawStudio() {
+    buttons($('sys-tabs'), SYSTEMS, 'tab', function (s) { return s === studio.sys; }, function (s) { studio.sys = s; studio.idx = 0; drawStudio(); }, function (b, s) { b.textContent = s.label; });
+    buttons($('swatches'), studio.sys.colors, 'sw', function (c, i) { return i === studio.idx; }, function (c, i) { studio.idx = i; drawStudio(); }, function (b, c) {
+      var sw = document.createElement('i'); sw.style.background = c[1]; sw.setAttribute('aria-hidden', 'true');
+      var nm = document.createElement('span'); nm.textContent = c[0];
+      b.appendChild(sw); b.appendChild(nm);
+    });
+    var c = studio.sys.colors[studio.idx];
+    $('pv-big').style.background = c[1];
+    $('pv-sys').textContent = studio.sys.label;
+    $('pv-name').textContent = c[0];
+    $('pv-blurb').textContent = studio.sys.blurb;
+    $('pv-count').textContent = studio.sys.colors.length;
+    $('bk-finish').textContent = pickedLabel();
+  }
+
+  /* ---------- Booking (demo only) ---------- */
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DAYS = [];
+  var cur = new Date();
+  while (DAYS.length < 6) {
+    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+    if (cur.getDay() !== 0) { DAYS.push({ dow: DOW[cur.getDay()], date: MON[cur.getMonth()] + ' ' + cur.getDate() }); }
+  }
+  var TIMES = ['8:00 AM', '10:00 AM', '12:00 PM', '2:00 PM', '4:00 PM', '6:00 PM'];
+  var bk = { day: 0, time: 1 };
+  function slotLabel() { return DAYS[bk.day].dow + ', ' + DAYS[bk.day].date + ' at ' + TIMES[bk.time]; }
+  function drawBooking() {
+    buttons($('bk-days'), DAYS, 'slot day', function (d, i) { return i === bk.day; }, function (d, i) { bk.day = i; drawBooking(); }, function (b, d) {
+      var a = document.createElement('span'); a.textContent = d.dow;
+      var c = document.createElement('span'); c.textContent = d.date;
+      b.appendChild(a); b.appendChild(c);
+    });
+    buttons($('bk-times'), TIMES, 'slot', function (t, i) { return i === bk.time; }, function (t, i) { bk.time = i; drawBooking(); }, function (b, t) { b.textContent = t; });
+    $('bk-submit').textContent = 'Confirm ' + slotLabel();
+  }
+  $('bk-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('bk-done-slot').textContent = slotLabel();
+    $('bk-done-finish').textContent = pickedLabel();
+    $('bk-form').hidden = true;
+    $('bk-done').hidden = false;
+  });
+  $('bk-again').addEventListener('click', function () { $('bk-done').hidden = true; $('bk-form').hidden = false; });
+
+  /* ---------- Assistant (demo only: scripted answers) ---------- */
+  var QA = [
+    ['How long does it last?', 'A professionally ground and coated floor is built to last for many years of daily parking. Lifespan depends on the system and how the floor is used; your written warranty spells out exactly what is covered.'],
+    ['Epoxy or polyaspartic?', 'Epoxy makes a thick, strong base. Polyaspartic cures faster and resists UV, so it will not yellow in sun. Most of our floors use a polyaspartic topcoat for that reason.'],
+    ['Will hot tires peel it?', 'Hot-tire peeling is almost always a preparation problem. We diamond-grind the slab so the coating bonds into the concrete instead of sitting on top of it.'],
+    ['How do I clean it?', 'Sweep or dust-mop as needed, and mop with a mild, pH-neutral cleaner. Avoid soap-based cleaners that leave a film.'],
+    ['How soon can I park?', 'Cure time depends on the system and the weather. We give you exact walk-on and drive-on times at your walkthrough.']
+  ];
+  function reply(q) {
+    var t = q.toLowerCase();
+    if (/price|cost|much/.test(t)) { return 'Pricing depends on size, system and the condition of your concrete. The estimator at the top of the page gives a range, and a free consultation gives you an exact written price.'; }
+    if (/colou?r/.test(t)) { return 'You can browse the full range in the color studio above. Custom blends are available, and we bring physical samples to your consultation.'; }
+    if (/book|appointment|schedule/.test(t)) { return 'You can pick a day and time in the booking section on this page. It takes about a minute.'; }
+    return 'Good question. That one is best answered after seeing your floor. Book a free consultation above, or call or text us and we will get you an answer.';
+  }
+  function say(who, text) {
+    var m = document.createElement('div');
+    m.className = 'msg ' + who;
+    m.textContent = text;
+    $('log').appendChild(m);
+    $('log').scrollTop = $('log').scrollHeight;
+  }
+  QA.forEach(function (qa) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = qa[0];
+    b.addEventListener('click', function () { say('user', qa[0]); say('bot', qa[1]); });
+    $('chips').appendChild(b);
+  });
+  $('ask-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('ask-input').value.trim();
+    if (!q) { return; }
+    say('user', q); say('bot', reply(q));
+    $('ask-input').value = '';
+  });
+  say('bot', 'Hi, I am the Arizona Epoxy Flooring assistant. Ask me about finishes, timing, durability or care.');
+
+  drawEst(); drawStudio(); drawBooking();
+})();
+</script>
+</body>
+</html>
