@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AEF Crew">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0E1620">
+<title>AEF Crew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0E1620;--panel:#162230;--rule:#2A3644;--paper:#F7F6F3;--white:#FFFFFF;--line:#DEDCD6;--edge:#A9A69E;--muted:#4B5560;--soft:#B9C0C8;--brass:#C9A45C;--brass-d:#7A5A1E;--red:#9B2C2C;--green:#22663F;--blue:#1F4F8A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h1,h2,h3{font-family:Manrope,sans-serif;margin:0}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:17px;letter-spacing:.04em}
+.top small{display:block;font-size:12px;color:var(--soft);font-family:Inter,sans-serif;font-weight:400;letter-spacing:0}
+.ghost{background:transparent;border:1px solid #5B6876;color:var(--paper);border-radius:6px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.banner{background:#FFF4D6;border:1px solid #E2C877;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.err{background:#FBE9E9;border:1px solid #D99;color:var(--red);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--white);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;min-height:60px;border:none;background:none;color:var(--muted);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nav button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--brass)}
+.nav svg{width:22px;height:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.title{font-size:22px;letter-spacing:-.01em}
+.add{background:var(--brass);color:var(--ink);border:none;border-radius:6px;min-height:44px;padding:0 16px;font-weight:600}
+.card{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;color:inherit}
+.card b{display:block;font-size:16px}
+.card .sub{font-size:14px;color:var(--muted);margin-top:3px}
+.card .amt{font-family:Manrope,sans-serif;font-weight:700;font-size:16px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#E9E7E1;color:var(--ink)}
+.pill.Lead{background:#E7EEF7;color:var(--blue)}.pill.Quoted{background:#FBF1D9;color:var(--brass-d)}
+.pill.Scheduled,.pill.In{background:#E3F1E8;color:var(--green)}.pill.Done{background:#E9E7E1;color:var(--muted)}.pill.Lost{background:#FBE9E9;color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}
+.chip{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat{flex:1;background:var(--ink);color:var(--paper);border-radius:10px;padding:12px}
+.stat span{display:block;font-size:12px;color:var(--soft)}
+.stat b{font-family:Manrope,sans-serif;font-size:20px}
+.cal{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calhead b{font-family:Manrope,sans-serif;font-size:17px}
+.calhead button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--white);border-radius:6px;font-size:18px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dow{font-size:11px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
+.day{min-height:46px;border:1px solid transparent;background:none;border-radius:8px;font-size:15px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.day.today{border-color:var(--brass)}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.day i{width:6px;height:6px;border-radius:50%;background:var(--brass);display:block}
+.day i.none{background:transparent}
+.empty{color:var(--muted);font-size:15px;padding:18px 4px}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(14,22,32,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet form{background:var(--paper);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;flex:1 1 140px;min-width:0}
+.f label{font-size:13px;font-weight:600}
+.f input,.f select,.f textarea{min-height:46px;padding:8px 12px;border:1px solid #7C7A74;border-radius:6px;background:var(--white);color:var(--ink);width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.total{background:var(--ink);color:var(--paper);border-radius:8px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.total b{font-family:Manrope,sans-serif;font-size:22px}
+.save{background:var(--ink);color:var(--paper);border:none;border-radius:6px;min-height:50px;font-weight:600;flex:1}
+.cancel{background:transparent;border:1px solid var(--ink);color:var(--ink);border-radius:6px;min-height:50px;padding:0 18px;font-weight:600}
+.del{background:transparent;border:1px solid var(--red);color:var(--red);border-radius:6px;min-height:50px;padding:0 14px;font-weight:600}
+.links a{display:inline-block;min-height:40px;line-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--white)}
+.login{max-width:380px;margin:12vh auto 0;display:flex;flex-direction:column;gap:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  /* ============================================================
+     SHARED DATA SETUP
+     Leave these two blank for demo mode (data stays on this device).
+     Fill them in to share data between phones (see setup steps).
+     ============================================================ */
+  var SUPABASE_URL = '';
+  var SUPABASE_KEY = '';
+
+  var live = !!(SUPABASE_URL && SUPABASE_KEY);
+  var sb = null;
+  var STATUSES = ['Lead', 'Consult booked', 'Quoted', 'Scheduled', 'In progress', 'Done', 'Lost'];
+  var OPEN = ['Lead', 'Consult booked', 'Quoted', 'Scheduled', 'In progress'];
+  var SYSTEMS = ['Signature Flake', 'Designer Metallic', 'Custom Blend', 'Solid Color', 'Other'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var memory = [];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { n = Number(n) || 0; return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2); }
+  function niceDate(s) { if (!s) { return ''; } var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate(); }
+  function niceTime(t) { if (!t) { return ''; } var p = t.split(':'); var h = +p[0]; return ((h % 12) || 12) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); }
+
+  var now = new Date();
+  var S = { recs: [], tab: 'cal', user: null, month: new Date(now.getFullYear(), now.getMonth(), 1), day: ymd(now), filter: 'Open', form: null, err: '', busy: true, armed: false };
+
+  /* ---------- storage ---------- */
+  function lsGet() { try { return JSON.parse(localStorage.getItem('aef_records') || '[]'); } catch (e) { return memory; } }
+  function lsSet() { memory = S.recs; try { localStorage.setItem('aef_records', JSON.stringify(S.recs)); } catch (e) { /* storage unavailable */ } }
+  function fail(e) { S.err = (e && e.message) ? e.message : 'Something went wrong. Check your connection and try again.'; }
+  async function loadAll() {
+    if (!live) { S.recs = lsGet(); return; }
+    var r = await sb.from('records').select('*');
+    if (r.error) { throw r.error; }
+    S.recs = r.data.map(function (x) { return Object.assign({}, x.data, { id: x.id, kind: x.kind, updated_at: x.updated_at, updated_by: x.updated_by }); });
+  }
+  async function saveRec(rec) {
+    rec.updated_at = new Date().toISOString();
+    rec.updated_by = S.user || 'this device';
+    var i = S.recs.findIndex(function (r) { return r.id === rec.id; });
+    if (i > -1) { S.recs[i] = rec; } else { S.recs.push(rec); }
+    if (!live) { lsSet(); return; }
+    var data = Object.assign({}, rec);
+    delete data.id; delete data.kind; delete data.updated_at; delete data.updated_by;
+    var r = await sb.from('records').upsert({ id: rec.id, kind: rec.kind, data: data, updated_at: rec.updated_at, updated_by: rec.updated_by });
+    if (r.error) { throw r.error; }
+  }
+  async function delRec(id) {
+    S.recs = S.recs.filter(function (r) { return r.id !== id; });
+    if (!live) { lsSet(); return; }
+    var r = await sb.from('records').delete().eq('id', id);
+    if (r.error) { throw r.error; }
+  }
+  function byKind(k) { return S.recs.filter(function (r) { return r.kind === k; }); }
+  function find(id) { return S.recs.find(function (r) { return r.id === id; }); }
+  function custName(job) { var c = find(job.customer_id); return c ? c.name : ''; }
+  function jobName(job) { return custName(job) || job.title || 'Untitled job'; }
+
+  function calItems() {
+    var out = [];
+    S.recs.forEach(function (r) {
+      if (r.kind === 'event' && r.date) { out.push({ date: r.date, time: r.time || '', label: r.title || 'Event', type: 'Event', id: r.id }); }
+      if (r.kind === 'job') {
+        if (r.consult_date) { out.push({ date: r.consult_date, time: r.consult_time || '', label: 'Consult: ' + jobName(r), type: 'Consult', id: r.id }); }
+        if (r.install_date) { out.push({ date: r.install_date, time: '', label: 'Install: ' + jobName(r), type: 'Install', id: r.id }); }
+      }
+    });
+    return out.sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  }
+
+  /* ---------- views ---------- */
+  var ICON = {
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    jobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V4h6v3"/></svg>',
+    cust: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>'
+  };
+  function itemCard(it) {
+    var kind = find(it.id) ? find(it.id).kind : 'event';
+    return '<button class="card" data-act="edit" data-id="' + esc(it.id) + '"><div class="row between"><b>' + esc(it.label) + '</b><span class="pill">' + esc(it.type) + '</span></div><div class="sub">' + esc(niceDate(it.date)) + (it.time ? ' · ' + esc(niceTime(it.time)) : '') + '</div></button>';
+  }
+  function viewCal() {
+    var items = calItems();
+    var y = S.month.getFullYear(), m = S.month.getMonth();
+    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    var has = {};
+    items.forEach(function (i) { has[i.date] = true; });
+    var cells = '';
+    ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(function (d) { cells += '<div class="dow">' + d + '</div>'; });
+    for (var b = 0; b < first; b++) { cells += '<div></div>'; }
+    for (var d = 1; d <= days; d++) {
+      var key = y + '-' + pad(m + 1) + '-' + pad(d);
+      cells += '<button class="day' + (key === ymd(new Date()) ? ' today' : '') + '" aria-pressed="' + (key === S.day) + '" aria-label="' + esc(niceDate(key)) + '" data-act="day" data-day="' + key + '">' + d + '<i class="' + (has[key] ? '' : 'none') + '"></i></button>';
+    }
+    var todays = items.filter(function (i) { return i.date === S.day; });
+    var upcoming = items.filter(function (i) { return i.date > S.day; }).slice(0, 8);
+    return '<div class="row between"><h2 class="title">Calendar</h2><button class="add" data-act="new" data-kind="event">+ Event</button></div>' +
+      '<div class="cal"><div class="calhead"><button data-act="month" data-step="-1" aria-label="Previous month">‹</button><b>' + MONTHS[m] + ' ' + y + '</b><button data-act="month" data-step="1" aria-label="Next month">›</button></div><div class="grid">' + cells + '</div></div>' +
+      '<h3 style="margin-top:18px;font-size:16px">' + esc(niceDate(S.day)) + '</h3>' +
+      (todays.length ? todays.map(itemCard).join('') : '<div class="empty">Nothing scheduled this day.</div>') +
+      '<h3 style="margin-top:18px;font-size:16px">Coming up</h3>' +
+      (upcoming.length ? upcoming.map(itemCard).join('') : '<div class="empty">Nothing after this day yet.</div>');
+  }
+  function viewJobs() {
+    var jobs = byKind('job');
+    var quoted = 0, booked = 0;
+    jobs.forEach(function (j) { if (j.status === 'Quoted') { quoted += Number(j.total) || 0; } if (j.status === 'Scheduled' || j.status === 'In progress') { booked += Number(j.total) || 0; } });
+    var filters = ['Open', 'All'].concat(STATUSES);
+    var list = jobs.filter(function (j) { return S.filter === 'All' ? true : S.filter === 'Open' ? OPEN.indexOf(j.status) > -1 : j.status === S.filter; })
+      .sort(function (a, b) { return (b.updated_at || '').localeCompare(a.updated_at || ''); });
+    return '<div class="row between"><h2 class="title">Jobs and quotes</h2><button class="add" data-act="new" data-kind="job">+ Job</button></div>' +
+      '<div class="stats"><div class="stat"><span>Quotes out</span><b>' + money(quoted) + '</b></div><div class="stat"><span>Booked work</span><b>' + money(booked) + '</b></div></div>' +
+      '<div class="chips">' + filters.map(function (f) { return '<button class="chip" aria-pressed="' + (f === S.filter) + '" data-act="filter" data-f="' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div>' +
+      (list.length ? list.map(function (j) {
+        var bits = [j.system, j.color, j.sqft ? j.sqft + ' sq ft' : ''].filter(Boolean).join(' · ');
+        var when = j.install_date ? 'Install ' + niceDate(j.install_date) : j.consult_date ? 'Consult ' + niceDate(j.consult_date) : '';
+        return '<button class="card" data-act="edit" data-id="' + esc(j.id) + '"><div class="row between"><b>' + esc(jobName(j)) + '</b><span class="amt">' + (j.total ? money(j.total) : '') + '</span></div>' +
+          '<div class="sub">' + esc(bits) + '</div><div class="row between" style="margin-top:8px"><span class="pill ' + esc((j.status || '').split(' ')[0]) + '">' + esc(j.status || 'Lead') + '</span><span class="sub" style="margin:0">' + esc(when) + '</span></div></button>';
+      }).join('') : '<div class="empty">No jobs here yet. Tap + Job to add a lead or quote.</div>');
+  }
+  function viewCust() {
+    var list = byKind('customer').sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); });
+    return '<div class="row between"><h2 class="title">Customers</h2><button class="add" data-act="new" data-kind="customer">+ Customer</button></div>' +
+      (list.length ? list.map(function (c) {
+        var n = byKind('job').filter(function (j) { return j.customer_id === c.id; }).length;
+        return '<button class="card" data-act="edit" data-id="' + esc(c.id) + '"><b>' + esc(c.name || 'No name') + '</b><div class="sub">' + esc([c.phone, c.address].filter(Boolean).join(' · ')) + '</div><div class="sub">' + n + (n === 1 ? ' job' : ' jobs') + '</div></button>';
+      }).join('') : '<div class="empty">No customers yet. They are added automatically when you create a job for a new customer.</div>');
+  }
+  function viewNotes() {
+    var list = byKind('note').sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.updated_at || '').localeCompare(a.updated_at || ''); });
+    return '<div class="row between"><h2 class="title">Notes</h2><button class="add" data-act="new" data-kind="note">+ Note</button></div>' +
+      (list.length ? list.map(function (n) {
+        return '<button class="card" data-act="edit" data-id="' + esc(n.id) + '">' + (n.pinned ? '<span class="pill Quoted">Pinned</span>' : '') + '<div style="white-space:pre-wrap;margin-top:' + (n.pinned ? 8 : 0) + 'px">' + esc(n.body) + '</div><div class="sub">' + esc(n.updated_by || '') + ' · ' + esc((n.updated_at || '').slice(0, 10)) + '</div></button>';
+      }).join('') : '<div class="empty">No notes yet. Use notes for supplier info, gate codes, to-dos and anything you both need to see.</div>');
+  }
+
+  /* ---------- forms ---------- */
+  function field(label, name, val, type, extra) { return '<div class="f"><label for="f-' + name + '">' + label + '</label><input id="f-' + name + '" name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val) + '" ' + (extra || '') + '></div>'; }
+  function area(label, name, val) { return '<div class="f"><label for="f-' + name + '">' + label + '</label><textarea id="f-' + name + '" name="' + name + '">' + esc(val) + '</textarea></div>'; }
+  function select(label, name, val, opts) { return '<div class="f"><label for="f-' + name + '">' + label + '</label><select id="f-' + name + '" name="' + name + '">' + opts.map(function (o) { var v = o.v !== undefined ? o.v : o, t = o.t !== undefined ? o.t : o; return '<option value="' + esc(v) + '"' + (String(v) === String(val || '') ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>'; }
+  function formBody(r) {
+    if (r.kind === 'event') { return field('Title', 'title', r.title, 'text', 'required') + '<div class="row">' + field('Date', 'date', r.date || S.day, 'date', 'required') + field('Time', 'time', r.time, 'time') + '</div>' + area('Notes', 'notes', r.notes); }
+    if (r.kind === 'note') { return area('Note', 'body', r.body) + select('Pin to top', 'pinned', r.pinned ? 'yes' : '', [{ v: '', t: 'No' }, { v: 'yes', t: 'Yes' }]); }
+    if (r.kind === 'customer') {
+      var links = '';
+      if (r.phone) { links += '<a href="tel:' + esc(r.phone) + '">Call</a> <a href="sms:' + esc(r.phone) + '">Text</a> '; }
+      if (r.address) { links += '<a target="_blank" rel="noopener" href="https://maps.google.com/?q=' + encodeURIComponent(r.address) + '">Map</a>'; }
+      return (links ? '<div class="links">' + links + '</div>' : '') + field('Name', 'name', r.name, 'text', 'required') + '<div class="row">' + field('Phone', 'phone', r.phone, 'tel') + field('Email', 'email', r.email, 'email') + '</div>' + field('Address', 'address', r.address) + area('Notes', 'notes', r.notes);
+    }
+    var custs = byKind('customer').sort(function (a, b) { return (a.name || '').localeCompare(b.name || ''); }).map(function (c) { return { v: c.id, t: c.name }; });
+    var isNew = !r.customer_id;
+    return select('Customer', 'customer_id', r.customer_id || '__new', [{ v: '__new', t: '+ New customer' }].concat(custs)) +
+      '<div id="newcust"' + (isNew ? '' : ' hidden') + '><div class="row">' + field('Customer name', 'new_name', '') + field('Phone', 'new_phone', '', 'tel') + '</div><div style="height:12px"></div>' + field('Address', 'new_address', '') + '</div>' +
+      '<div class="row">' + select('Status', 'status', r.status || 'Lead', STATUSES) + select('System', 'system', r.system || SYSTEMS[0], SYSTEMS) + '</div>' +
+      field('Color or blend', 'color', r.color) +
+      '<div class="row">' + field('Consult date', 'consult_date', r.consult_date, 'date') + field('Consult time', 'consult_time', r.consult_time, 'time') + '</div>' +
+      field('Install date', 'install_date', r.install_date, 'date') +
+      '<h3 style="font-size:16px;margin-top:6px">Quote</h3>' +
+      '<div class="row">' + field('Square feet', 'sqft', r.sqft, 'number', 'inputmode="decimal" min="0" step="any"') + field('Price per sq ft ($)', 'rate', r.rate, 'number', 'inputmode="decimal" min="0" step="any"') + '</div>' +
+      '<div class="row">' + field('Repairs and extras ($)', 'extras', r.extras, 'number', 'inputmode="decimal" min="0" step="any"') + field('Discount ($)', 'discount', r.discount, 'number', 'inputmode="decimal" min="0" step="any"') + '</div>' +
+      '<div class="total"><span>Quote total</span><b id="qtotal">' + money(r.total) + '</b></div>' +
+      area('Job notes', 'notes', r.notes);
+  }
+  function viewForm() {
+    var r = S.form;
+    var names = { event: 'event', note: 'note', customer: 'customer', job: 'job' };
+    var existing = !!find(r.id);
+    return '<div class="sheet" role="dialog" aria-modal="true" aria-label="Edit ' + names[r.kind] + '"><form id="form" novalidate><div class="row between"><h2 class="title">' + (existing ? 'Edit ' : 'New ') + names[r.kind] + '</h2></div>' +
+      formBody(r) +
+      '<div class="row" style="margin-top:6px">' + (existing ? '<button type="button" class="del" data-act="del">' + (S.armed ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '<button type="button" class="cancel" data-act="close">Cancel</button><button type="submit" class="save">Save</button></div></form></div>';
+  }
+  function calcTotal(fd) { return Math.max(0, (Number(fd.get('sqft')) || 0) * (Number(fd.get('rate')) || 0) + (Number(fd.get('extras')) || 0) - (Number(fd.get('discount')) || 0)); }
+
+  function render() {
+    var root = document.getElementById('root');
+    if (S.busy) { root.innerHTML = '<div class="login"><h1>AEF Crew</h1><p>Loading…</p></div>'; return; }
+    if (live && !S.user) {
+      root.innerHTML = '<form class="login" id="login"><h1 style="font-size:24px">AEF Crew</h1><p style="margin:0;color:var(--muted)">Sign in to see jobs and the calendar.</p>' + (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') +
+        '<div class="f"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" required></div><div class="f"><label for="l-pass">Password</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div><button class="save" type="submit" style="flex:none">Sign in</button></form>';
+      return;
+    }
+    var views = { cal: viewCal, jobs: viewJobs, cust: viewCust, notes: viewNotes };
+    var tabs = [['cal', 'Calendar'], ['jobs', 'Jobs'], ['cust', 'Customers'], ['notes', 'Notes']];
+    root.innerHTML = '<header class="top"><h1>AEF Crew<small>Arizona Epoxy Flooring</small></h1><div class="row"><button class="ghost" data-act="refresh">Refresh</button>' + (live ? '<button class="ghost" data-act="signout">Sign out</button>' : '') + '</div></header>' +
+      '<main>' + (live ? '' : '<div class="banner"><b>Demo mode.</b> Data is saved on this device only and is not shared yet.</div>') + (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') + views[S.tab]() + '</main>' +
+      '<nav class="nav" aria-label="Sections">' + tabs.map(function (t) { return '<button data-act="tab" data-tab="' + t[0] + '"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('') + '</nav>' +
+      (S.form ? viewForm() : '');
+  }
+
+  /* ---------- actions ---------- */
+  async function refresh() { try { S.err = ''; await loadAll(); } catch (e) { fail(e); } render(); }
+  document.addEventListener('click', async function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) { return; }
+    var a = el.getAttribute('data-act');
+    if (a === 'tab') { S.tab = el.getAttribute('data-tab'); S.err = ''; }
+    else if (a === 'day') { S.day = el.getAttribute('data-day'); }
+    else if (a === 'month') { S.month = new Date(S.month.getFullYear(), S.month.getMonth() + Number(el.getAttribute('data-step')), 1); }
+    else if (a === 'filter') { S.filter = el.getAttribute('data-f'); }
+    else if (a === 'new') { S.form = { id: newId(), kind: el.getAttribute('data-kind') }; S.armed = false; }
+    else if (a === 'edit') { var r = find(el.getAttribute('data-id')); if (r) { S.form = Object.assign({}, r); S.armed = false; } }
+    else if (a === 'close') { S.form = null; }
+    else if (a === 'del') {
+      if (!S.armed) { S.armed = true; }
+      else { try { await delRec(S.form.id); S.form = null; } catch (err) { fail(err); } }
+    }
+    else if (a === 'refresh') { await refresh(); return; }
+    else if (a === 'signout') { try { await sb.auth.signOut(); } catch (err) { /* ignore */ } S.user = null; S.recs = []; }
+    render();
+  });
+  document.addEventListener('input', function (e) {
+    var form = document.getElementById('form');
+    if (!form || !S.form || S.form.kind !== 'job') { return; }
+    var q = document.getElementById('qtotal');
+    if (q) { q.textContent = money(calcTotal(new FormData(form))); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'customer_id') { var box = document.getElementById('newcust'); if (box) { box.hidden = e.target.value !== '__new'; } }
+  });
+  document.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var fd = new FormData(e.target);
+    if (e.target.id === 'login') {
+      var r = await sb.auth.signInWithPassword({ email: String(fd.get('email')).trim(), password: String(fd.get('password')) });
+      if (r.error) { S.err = 'Sign-in failed. Check the email and password.'; render(); return; }
+      S.user = r.data.user.email; S.busy = true; render(); S.busy = false; await refresh(); return;
+    }
+    if (e.target.id !== 'form' || !S.form) { return; }
+    var rec = { id: S.form.id, kind: S.form.kind };
+    try {
+      S.err = '';
+      if (rec.kind === 'event') { rec.title = fd.get('title'); rec.date = fd.get('date'); rec.time = fd.get('time'); rec.notes = fd.get('notes'); if (!rec.title || !rec.date) { return; } }
+      else if (rec.kind === 'note') { rec.body = fd.get('body'); rec.pinned = fd.get('pinned') === 'yes'; if (!String(rec.body).trim()) { return; } }
+      else if (rec.kind === 'customer') { ['name', 'phone', 'email', 'address', 'notes'].forEach(function (k) { rec[k] = fd.get(k); }); if (!String(rec.name).trim()) { return; } }
+      else {
+        var cid = fd.get('customer_id');
+        if (cid === '__new') {
+          var nm = String(fd.get('new_name') || '').trim();
+          if (nm) { var c = { id: newId(), kind: 'customer', name: nm, phone: fd.get('new_phone'), address: fd.get('new_address'), email: '', notes: '' }; await saveRec(c); cid = c.id; } else { cid = ''; }
+        }
+        rec.customer_id = cid;
+        ['status', 'system', 'color', 'consult_date', 'consult_time', 'install_date', 'sqft', 'rate', 'extras', 'discount', 'notes'].forEach(function (k) { rec[k] = fd.get(k); });
+        rec.total = calcTotal(fd);
+      }
+      await saveRec(rec);
+      S.form = null;
+    } catch (err) { fail(err); }
+    render();
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && live && S.user && !S.form) { refresh(); } });
+
+  /* ---------- start ---------- */
+  async function start() {
+    if (live) {
+      try {
+        await new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = ok; s.onerror = function () { bad(new Error('Could not load the sync library. Check your connection.')); }; document.head.appendChild(s); });
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        var sess = await sb.auth.getSession();
+        S.user = sess.data && sess.data.session ? sess.data.session.user.email : null;
+      } catch (e) { fail(e); }
+    }
+    S.busy = false;
+    if (!live || S.user) { await refresh(); } else { render(); }
+  }
+  render();
+  start();
+})();
+</script>
+</body>
+</html>
