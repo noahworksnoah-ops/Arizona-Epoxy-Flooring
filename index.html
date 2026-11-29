@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arizona Epoxy Flooring | Premium Floor Coatings in Phoenix</title>
-<meta name="description" content="Flake, metallic, quartz and solid-color floor coatings for garages, patios and commercial spaces across the Phoenix metro. Book a free design consultation.">
+<meta name="description" content="Flake, metallic and solid-color floor coatings for garages, patios and commercial spaces across the Phoenix metro. Book a free design consultation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -132,7 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="copy stack">
 <div class="eyebrow">Designer floor coatings, installed by appointment</div>
 <h1>Showroom-grade floors for the Arizona home.</h1>
-<p class="lead" style="font-size:19px;max-width:540px">Choose from dozens of flake, metallic, quartz and solid finishes. We grind, coat and seal with a UV-stable topcoat that holds its color in desert sun.</p>
+<p class="lead" style="font-size:19px;max-width:540px">Choose from more than 70 flake, metallic and solid finishes. We grind, coat and seal with a UV-stable topcoat that holds its color in desert sun.</p>
 <div class="row" style="gap:14px">
 <a class="btn btn-brass" href="#book">Book a free consultation</a>
 <a class="btn btn-ghost" href="#colors">Explore colors</a>
@@ -172,7 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="row">
 <div class="card"><div class="tag">Most requested</div><h3>Signature Flake</h3><p>Full vinyl-flake broadcast under a clear polyaspartic topcoat. Hides dust, grips when wet, wipes clean.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
 <div class="card"><div class="tag">Statement floors</div><h3>Designer Metallic</h3><p>Hand-worked metallic pigments create a one-of-a-kind, glass-like floor for showrooms, studios and living spaces.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
-<div class="card"><div class="tag">Outdoor and wet areas</div><h3>Quartz</h3><p>Fine colored quartz locked into the coating for extra grip on patios, pool decks and entries.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
+<div class="card"><div class="tag">Made to order</div><h3>Custom Blend</h3><p>Start from any flake blend and add accent colors to match your cars, your team or your home. Mixed for your floor only.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
 <div class="card"><div class="tag">Clean and classic</div><h3>Solid Color</h3><p>A seamless single-color floor for workshops, storage and commercial spaces.</p><div class="from">From [YOUR PRICE] per sq ft</div></div>
 </div>
 </div>
@@ -193,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div><div class="eyebrow" style="font-size:12px;letter-spacing:.14em" id="pv-sys"></div><div class="name" id="pv-name"></div></div>
 <p style="font-size:15px;color:var(--muted)" id="pv-blurb"></p>
 <a class="btn btn-ink" style="font-size:16px;padding:15px 20px" href="#book">Book with this finish</a>
-<p class="small"><span id="pv-count"></span> options in this system. Screen colors are approximate; we bring physical samples to your consultation. Custom blends on request.</p>
+<p class="small"><span id="pv-count"></span> options in this system. Range updated November 2026. Screen colors are approximate; we bring physical samples to your consultation. Custom blends on request.</p>
 </div>
 </div>
 </div>
@@ -356,7 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
   /* ---------- Estimator (edit prices per sq ft here) ---------- */
   var SIZES = [{ id: 'one', label: '1-car', sqft: 250 }, { id: 'two', label: '2-car', sqft: 400 }, { id: 'three', label: '3-car', sqft: 600 }];
-  var FINISHES = [{ id: 'solid', label: 'Solid', lo: 4, hi: 5 }, { id: 'flake', label: 'Flake', lo: 6, hi: 8 }, { id: 'quartz', label: 'Quartz', lo: 7, hi: 10 }, { id: 'metallic', label: 'Metallic', lo: 9, hi: 12 }];
+  var FINISHES = [{ id: 'solid', label: 'Solid', lo: 4, hi: 5 }, { id: 'flake', label: 'Flake', lo: 6, hi: 8 }, { id: 'metallic', label: 'Metallic', lo: 9, hi: 12 }];
   var est = { size: SIZES[1], finish: FINISHES[1] };
   function drawEst() {
     buttons($('est-sizes'), SIZES, 'opt', function (s) { return s === est.size; }, function (s) { est.size = s; drawEst(); }, function (b, s) { b.textContent = s.label; });
@@ -366,31 +366,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   }
 
   /* ---------- Color studio (replace with your supplier's chart) ---------- */
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function ch(v) { v = f < 0 ? v * (1 + f) : v + (255 - v) * f; return Math.max(0, Math.min(255, Math.round(v))); }
+    return 'rgb(' + ch(r) + ',' + ch(g) + ',' + ch(b) + ')';
+  }
+  function met(hex) { return metal(hex, shade(hex, 0.45), shade(hex, -0.45)); }
+  function accent(hex) { return flake(shade(hex, -0.12), shade(hex, -0.4), shade(hex, 0.35), hex); }
+  function mets(list) { return list.map(function (c) { return [c[0], met(c[1])]; }); }
+  /* Catalog matches the supplier range as of November 2026. Swatches are on-screen approximations. */
   var SYSTEMS = [
-    { label: 'Signature Flake', blurb: 'Multi-tone vinyl flake over a tinted base, sealed with a clear UV-stable topcoat. Textured, forgiving and easy to clean.', colors: [
-      ['Graphite', flake('#5A5F66', '#1E2126', '#C9CDD2', '#8A9099')], ['Slate Storm', flake('#6C7682', '#2B323A', '#E3E6EA', '#9AA7B5')],
-      ['Gunmetal', flake('#474C52', '#1A1D21', '#A7AEB6', '#6E757D')], ['Midnight', flake('#2A2F38', '#0E1014', '#8B93A1', '#5A6270')],
-      ['Glacier', flake('#BFC7CE', '#7C8894', '#FFFFFF', '#DDE3E8')], ['Snowbowl', flake('#D9DCDF', '#9BA2A9', '#FFFFFF', '#BFC5CB')],
-      ['Pebble', flake('#A9A59C', '#6B675F', '#EEEBE4', '#C9C4B8')], ['Desert Tan', flake('#B79E7E', '#7A6247', '#EDE3D2', '#D2B994')],
-      ['Sonoran Sand', flake('#CDB899', '#9B8565', '#F4EDDF', '#B5A283')], ['Camelback', flake('#B58E6A', '#6E5139', '#EAD9C3', '#D1AC88')],
-      ['Canyon Clay', flake('#A0694A', '#5E3A27', '#E2C3A7', '#C48A66')], ['Red Rock', flake('#8C4B3A', '#3F2A25', '#D9B7A5', '#B36F5B')],
-      ['Copper State', flake('#9A6B45', '#4A3423', '#E6C9A8', '#C28B5A')], ['Espresso', flake('#5B463A', '#2B201A', '#CDB7A6', '#8C6F5E')],
-      ['Saguaro', flake('#5F6F58', '#2F3A2C', '#CFD8C6', '#8E9C84')], ['Monsoon Blue', flake('#4F6478', '#1F2A36', '#C5D2DE', '#7F97AE')]] },
-    { label: 'Designer Metallic', blurb: 'Metallic pigments are moved by hand through clear resin, so every floor has its own flow and depth. High gloss.', colors: [
-      ['Titanium', metal('#8E959D', '#D5DADF', '#5C636B')], ['Pewter', metal('#6F7479', '#B4B9BE', '#45494E')],
-      ['Charcoal Pearl', metal('#34383E', '#7B828B', '#1A1C20')], ['Obsidian', metal('#15171B', '#4A4F57', '#050608')],
-      ['Sapphire', metal('#1F4A7A', '#6FA3D6', '#0E2540')], ['Turquoise', metal('#1F7F86', '#7FD0D2', '#0E4448')],
-      ['Copper', metal('#9C5A30', '#E0A678', '#5A3018')], ['Bronze', metal('#6E4B2A', '#B98E5E', '#3A2613')],
-      ['Champagne', metal('#B9A27C', '#EFE2C8', '#8A7652')], ['Merlot', metal('#6A2030', '#B86A78', '#360E18')]] },
-    { label: 'Quartz', blurb: 'Fine colored quartz broadcast into the coating for a tight, grippy texture. A strong choice for patios and pool decks.', colors: [
-      ['Silver', quartz('#B8BDC2', '#7F868D', '#EEF0F2')], ['Ash', quartz('#8B8F94', '#55595E', '#C8CCD0')],
-      ['Onyx', quartz('#3B3E43', '#17191C', '#7A7F86')], ['Wheat', quartz('#D2C2A2', '#A08C68', '#F2EADB')],
-      ['Sand Dune', quartz('#BDA47E', '#8B7350', '#E6D8BF')], ['Ember', quartz('#A5644A', '#6B3A28', '#D9AE98')],
-      ['Sage', quartz('#8C9A84', '#59664F', '#C9D2C2')], ['Slate Blue', quartz('#6B7F93', '#3F5064', '#B7C4D1')]] },
+    { label: 'Signature Flake', blurb: 'Multi-tone 1/4 inch vinyl flake over a tinted base, sealed with a clear UV-stable topcoat. Textured, forgiving and easy to clean.', colors: [
+      ['Domino', flake('#6B6E72', '#111214', '#F2F2F2', '#9A9DA1')], ['Gravel', flake('#7E8185', '#3A3D41', '#D5D7DA', '#A1A4A8')],
+      ['Raven', flake('#26282B', '#0B0C0D', '#6F7377', '#45484C')], ['Nightfall', flake('#3F454D', '#0F1114', '#9AA3AD', '#5D6B7A')],
+      ['Wombat', flake('#8E8A84', '#2E2C2A', '#E9E5DE', '#B3A693')], ['Shoreline', flake('#B9AE9C', '#7C7468', '#F1EEE7', '#D3C6AE')],
+      ['Coyote', flake('#A39480', '#5F5446', '#E3DACB', '#8A8D90')], ['Creekbed', flake('#8B7B69', '#4B4138', '#D9CFC0', '#6F7377')],
+      ['Outback', flake('#A98C6A', '#5A4330', '#E6D9C3', '#C6A982')], ['Cabin Fever', flake('#7A5F47', '#2A211B', '#D8C4A6', '#A5825E')],
+      ['Tidal Wave', flake('#5E7389', '#1F3550', '#E8ECEF', '#8FA6BC')], ['Orbit', flake('#4A5F85', '#14181F', '#EDEFF2', '#2F4FA0')],
+      ['Comet', flake('#55697F', '#171B21', '#DDE2E7', '#7D93AD')],
+      ['Carbon Marble', flake('#3A3C40', '#151617', '#8C9096', '#5C6066')], ['Schist Marble', flake('#9EA1A5', '#5F6367', '#F0F1F2', '#C3C6C9')],
+      ['Basalt Marble', flake('#4F4239', '#1E1915', '#A08B78', '#6E5C4E')]] },
+    { label: 'Designer Metallic', blurb: 'Metallic pigments are moved by hand through clear resin, so every floor has its own flow and depth. High gloss. Colors can be combined.', colors: mets([
+      ['Bright White', '#E6E9EC'], ['Ultra Sparkle White', '#F1F3F5'], ['Silver Pearl', '#D5D9DD'], ['Flash Silver', '#C2C7CC'],
+      ['Iron Silver', '#9EA4AA'], ['Magnetic Silver', '#868C93'], ['Silver Gray', '#9A9FA5'], ['Satin Gray', '#7A7F85'],
+      ['Luster Grey', '#6D7278'], ['Black Pearl', '#24272B'],
+      ['Flash Ice Blue', '#9CC9E3'], ['Sky Blue', '#6FB1E0'], ['Rainbow Blue', '#3F7FD0'], ['Cobalt Blue', '#1F4FA8'],
+      ['Sapphire Blue', '#1B3F86'], ['Blue Green', '#2A8C9A'], ['Peacock Green', '#1F8A80'], ['Flash Jade', '#3FA58C'],
+      ['Fresh Green', '#4FB06A'], ['Synstar Green', '#2E9A55'], ['Luster Green', '#5E9C6B'], ['Blackish Green', '#1F3B30'],
+      ['Violet Blue', '#5055B8'], ['Magic Violet', '#7A4FB0'], ['Synstar Purple', '#6A2F9A'], ['Iridescent Violet', '#9A7AD0'],
+      ['Luster Violet', '#8A66B0'], ['Red Violet', '#8E2F5E'], ['Pink', '#E3A1B8'], ['Rose Gold', '#C99383'],
+      ['Flash Red Rose', '#C2415A'], ['Synstar Red', '#B3262E'], ['Flash Scarlet', '#C8322B'], ['Synstar Orange', '#D9742A'],
+      ['Saffron', '#E09A2E'], ['Lemon Yellow', '#E6D34A'], ['Flash Light Gold', '#E3C878'], ['Bright Gold', '#D9B13B'],
+      ['Synstar Gold', '#D4A72C'], ['Aztec Gold', '#B8862F'], ['Bronze', '#8C6234'], ['Bronze Brown', '#6E4A2A'],
+      ['Chestnut Brown', '#7A452C'], ['Red Brown', '#7E3B2A'], ['Coffee', '#5A3E2B']]) },
+    { label: 'Custom Blend', blurb: 'Solid accent flakes we mix into any Signature Flake blend. Pick the accent you want and we will build sample boards around it.', colors: [
+      ['White', accent('#EDEDEA')], ['Black', accent('#1B1D20')], ['Granite', accent('#7C8086')], ['Powder Blue', accent('#9DBFE0')],
+      ['True Blue', accent('#1F56B0')], ['Amethyst Purple', accent('#6B3FA0')], ['Cherry Bomb Red', accent('#B3202A')],
+      ['Orange', accent('#E0762A')], ['Primary Yellow', accent('#E8C61E')], ['Lime Green', accent('#8CC63F')]] },
     { label: 'Solid Color', blurb: 'One seamless color with a satin or gloss topcoat. Clean, uniform and simple to maintain.', colors: [
-      ['White', '#F2F2EF'], ['Light Gray', '#C4C8CC'], ['Medium Gray', '#8D9298'], ['Charcoal', '#474B51'], ['Black', '#1B1D20'],
-      ['Sandstone', '#CDBA9A'], ['Tan', '#B39A78'], ['Mocha', '#6E5746'], ['Terra Cotta', '#A9603F'], ['Safety Blue', '#1F5FA8'],
-      ['Racing Red', '#A8232A'], ['Forest Green', '#2F5D45']] }
+      ['White', '#F2F2EF'], ['Light Gray', '#C4C8CC'], ['Medium Gray', '#8D9298'], ['Black', '#1B1D20'], ['Tan', '#B39A78'], ['Royal Blue', '#1F4FA8']] }
   ];
   var studio = { sys: SYSTEMS[0], idx: 0 };
   function pickedLabel() { return studio.sys.label + ' · ' + studio.sys.colors[studio.idx][0]; }
