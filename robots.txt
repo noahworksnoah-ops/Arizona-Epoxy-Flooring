@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app.html
+Disallow: /_src/
+
+Sitemap: https://www.arizonaepoxyflooringco.com/sitemap.xml
